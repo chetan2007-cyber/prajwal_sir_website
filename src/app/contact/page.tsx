@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { Mail, Phone } from "lucide-react";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { Surface } from "@/components/ui/Surface";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch for general inquiries about online sessions.",
+};
+
+export default function ContactPage() {
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <PageIntro
+        eyebrow="Reach Out"
+        title="Contact the practice"
+        description="For general questions before requesting a session, send a calm note below."
+      />
+
+      <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <ContactForm />
+        </div>
+
+        <aside className="space-y-5 lg:col-span-4">
+          <Surface tone="sand" className="space-y-4 p-6 text-sm">
+            <h2 className="font-serif text-xl text-moss">Direct details</h2>
+            <div className="flex items-start gap-2.5">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-moss">Email</p>
+                <p className="text-canopy/85">{SITE_CONFIG.email}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-moss">Phone</p>
+                <p className="text-canopy/85">{SITE_CONFIG.phone}</p>
+              </div>
+            </div>
+          </Surface>
+
+          <Surface tone="sky" className="space-y-2 p-6 text-sm">
+            <h2 className="font-serif text-lg text-moss">
+              Crisis & Emergency Support
+            </h2>
+            <p className="leading-relaxed text-canopy/88">
+              {SITE_CONFIG.helpline.note}
+            </p>
+          </Surface>
+        </aside>
+      </div>
+    </div>
+  );
+}

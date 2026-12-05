@@ -21,7 +21,7 @@ export function SiteHeader() {
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-moss/20 bg-sand/80 text-moss transition-transform duration-500 group-hover:scale-105">
             <Sprout className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="font-serif text-base font-medium tracking-tight text-moss sm:text-lg">
+          <span className="max-w-[205px] truncate font-serif text-sm font-medium tracking-tight text-moss sm:max-w-none sm:text-lg">
             {SITE_CONFIG.practitionerName}
           </span>
         </Link>
