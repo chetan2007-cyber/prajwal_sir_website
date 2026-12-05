@@ -4,6 +4,7 @@ import "./globals.css";
 import { SafetyBanner } from "@/components/layout/SafetyBanner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SoundscapeController } from "@/components/audio/SoundscapeController";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const fraunces = Fraunces({
@@ -47,6 +48,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <SoundscapeController />
       </body>
     </html>
   );
