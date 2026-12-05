@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dawn Clearing Palette (WCAG AA calibrated) */
+  --color-moss: #2f4a3a;
+  --color-canopy: #1b2d22;
+  --color-sage: #8fae8b;
+  --color-mist: #eef3ec;
+  --color-sand: #e8dcc4;
+  --color-gold: #d9b56c;
+  --color-sky: #bfd8d6;
+  --color-moss-soft: #3c5c49;
+  --color-mist-bright: #f6f9f4;
+
+  /* Typography */
+  --font-serif: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+
+  /* Organic Radii */
+  --radius-organic: 1.5rem 2.25rem 1.75rem 2rem;
+  --radius-pebble: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #eef3ec;
+    color: #1b2d22;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef3ec;
+    color: #1b2d22;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: #2f4a3a;
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+  }
+
+  ::selection {
+    background-color: #d9b56c;
+    color: #1b2d22;
+  }
+}
+
+/* Subtle paper grain overlay (SVG noise data URI, zero external requests) */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Slow, breathing motion — never bouncy or flashy */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.03) translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe {
+    animation: none;
+  }
+}
+
+/* Editorial organic card contour */
+.organic-frame {
+  border-radius: 1.5rem 2.5rem 1.75rem 2.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 60;
+  background-color: #2f4a3a;
+  color: #eef3ec;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
