@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { contactFormSchema } from "@/lib/validations";
 
 export async function POST(request: Request) {
@@ -36,6 +37,23 @@ export async function POST(request: Request) {
       { error: "Please review the highlighted fields.", fieldErrors },
       { status: 400 }
     );
+  }
+
+  const supabase = await createServerSupabaseClient();
+  if (supabase) {
+    const { error } = await supabase.from("contact_messages").insert({
+      full_name: parsed.data.fullName,
+      email: parsed.data.email,
+      subject: parsed.data.subject,
+      message: parsed.data.message,
+      consent_accepted: parsed.data.consentAccepted,
+    });
+    if (error) {
+      return NextResponse.json(
+        { error: "Unable to send your message right now." },
+        { status: 500 }
+      );
+    }
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });

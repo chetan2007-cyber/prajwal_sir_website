@@ -3,7 +3,10 @@ import { Phone } from "lucide-react";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Surface } from "@/components/ui/Surface";
 import { RequestSessionForm } from "@/components/forms/RequestSessionForm";
+import { getServerAuthContext } from "@/lib/auth/guards";
 import { SITE_CONFIG } from "@/lib/site-config";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Request a Session",
@@ -11,7 +14,9 @@ export const metadata: Metadata = {
     "Request a private online session with minimal personal data and clear consent.",
 };
 
-export default function RequestSessionPage() {
+export default async function RequestSessionPage() {
+  const ctx = await getServerAuthContext();
+
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <PageIntro
@@ -22,7 +27,10 @@ export default function RequestSessionPage() {
 
       <div className="grid items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <RequestSessionForm />
+          <RequestSessionForm
+            defaultName={ctx.profile?.fullName ?? ""}
+            defaultEmail={ctx.profile?.email ?? ctx.user?.email ?? ""}
+          />
         </div>
 
         <aside className="space-y-5 lg:col-span-4">

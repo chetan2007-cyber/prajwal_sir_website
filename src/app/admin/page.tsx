@@ -1,15 +1,38 @@
 import type { Metadata } from "next";
-import { ClipboardList, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { PageIntro } from "@/components/ui/PageIntro";
-import { Surface } from "@/components/ui/Surface";
+import {
+  AdminDashboardClient,
+  type AdminSessionRequest,
+} from "@/components/dashboard/AdminDashboardClient";
+import { requireAdminOrRedirect } from "@/lib/auth/guards";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
   description: "Practitioner review space for managing incoming session requests.",
 };
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const ctx = await requireAdminOrRedirect();
+  let requests: AdminSessionRequest[] = [];
+
+  if (ctx.configured && ctx.profile?.role === "admin") {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      const { data } = await supabase
+        .from("session_requests")
+        .select(
+          "id, full_name, email, preferred_language, preferred_window, brief_topic, status, practitioner_note, created_at"
+        )
+        .order("created_at", { ascending: false });
+      requests = (data as AdminSessionRequest[] | null) ?? [];
+    }
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <PageIntro
@@ -19,23 +42,15 @@ export default function AdminDashboardPage() {
         aside={
           <Badge tone="moss">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Server-verified admin role (Phase 4)
+            Server-verified admin role
           </Badge>
         }
       />
 
-      <Surface tone="bright" className="space-y-4 p-8">
-        <div className="flex items-center gap-2.5 text-moss">
-          <ClipboardList className="h-5 w-5" aria-hidden="true" />
-          <h2 className="font-serif text-2xl">Incoming Session Requests</h2>
-        </div>
-        <p className="max-w-2xl text-sm leading-relaxed text-canopy/85">
-          Phase 4 enforces strict server-side admin verification and Postgres
-          Row Level Security so only authenticated practitioner accounts with the{" "}
-          <code className="rounded bg-sand px-1.5 py-0.5 text-xs">admin</code>{" "}
-          role can access this route or view client requests.
-        </p>
-      </Surface>
+      <AdminDashboardClient
+        configured={ctx.configured}
+        initialRequests={requests}
+      />
     </div>
   );
 }

@@ -1,6 +1,42 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { sessionRequestSchema } from "@/lib/validations";
+
+export async function GET() {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Database is not configured." },
+      { status: 503 }
+    );
+  }
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  // RLS strictly restricts non-admin users to rows where user_id = auth.uid()
+  const { data, error } = await supabase
+    .from("session_requests")
+    .select(
+      "id, full_name, email, preferred_language, preferred_window, brief_topic, status, created_at"
+    )
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return NextResponse.json(
+      { error: "Unable to load session requests." },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json({ requests: data ?? [] });
+}
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -40,15 +76,51 @@ export async function POST(request: Request) {
     );
   }
 
-  // Phase 4 connects this route to Supabase Postgres + authenticated user_id
-  const requestId = `req_${crypto.randomUUID().slice(0, 8)}`;
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) {
+    const requestId = `req_${crypto.randomUUID().slice(0, 8)}`;
+    return NextResponse.json(
+      {
+        ok: true,
+        requestId,
+        persisted: false,
+      },
+      { status: 201 }
+    );
+  }
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data, error } = await supabase
+    .from("session_requests")
+    .insert({
+      user_id: user?.id ?? null,
+      full_name: parsed.data.fullName,
+      email: parsed.data.email,
+      preferred_language: parsed.data.preferredLanguage,
+      preferred_window: parsed.data.preferredWindow,
+      brief_topic: parsed.data.briefTopic,
+      is_adult_confirmed: parsed.data.isAdultConfirmed,
+      consent_accepted: parsed.data.consentAccepted,
+      non_emergency_acknowledged: parsed.data.nonEmergencyAcknowledged,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) {
+    return NextResponse.json(
+      { error: "Unable to save your session request right now." },
+      { status: 500 }
+    );
+  }
 
   return NextResponse.json(
     {
       ok: true,
-      requestId,
-      persisted: false,
-      note: "Validated on server; database persistence activates once Supabase env vars are configured in Phase 4.",
+      requestId: data.id,
+      persisted: true,
     },
     { status: 201 }
   );
