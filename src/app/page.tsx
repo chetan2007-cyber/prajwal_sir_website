@@ -14,7 +14,7 @@ export default function HomePage() {
 
         <section className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-moss/75">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-moss">
               <Sprout className="h-4 w-4" aria-hidden="true" />
               Practice Details
             </div>
@@ -39,7 +39,7 @@ export default function HomePage() {
               <dl className="grid gap-3 border-t border-moss/12 pt-4 text-sm sm:grid-cols-2">
                 {CLIENT_PLACEHOLDERS.map((item) => (
                   <div key={item.key} className="space-y-0.5">
-                    <dt className="text-xs font-semibold text-moss/80">
+                    <dt className="text-xs font-semibold text-moss">
                       {item.label}
                     </dt>
                     <dd className="text-canopy/90">{item.placeholder}</dd>

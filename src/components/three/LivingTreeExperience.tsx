@@ -68,9 +68,25 @@ function getStageLabel(progress: number): string {
 export function LivingTreeExperience() {
   const storyContainerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [canvasMounted, setCanvasMounted] = useState(false);
   const [breathingActive, setBreathingActive] = useState(false);
   const [breathFactor, setBreathFactor] = useState(0);
   const [breathPhase, setBreathPhase] = useState("Ready when you are");
+
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === "function") {
+      const id = win.requestIdleCallback(() => setCanvasMounted(true), {
+        timeout: 800,
+      });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setCanvasMounted(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // GSAP ScrollTrigger tracks scroll across the continuous tree story
   useEffect(() => {
@@ -192,7 +208,7 @@ export function LivingTreeExperience() {
                 tone={idx % 2 === 0 ? "bright" : "sand"}
                 className="space-y-4 p-7 sm:p-9"
               >
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-moss/80">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-moss">
                   <TreePine className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{chapter.stage}</span>
                 </div>
@@ -220,18 +236,25 @@ export function LivingTreeExperience() {
         <aside className="order-first lg:sticky lg:top-24 lg:order-last lg:col-span-5">
           <div className="space-y-4">
             <div className="h-[320px] w-full sm:h-[400px] lg:h-[470px]">
-              <LazyLivingTreeCanvas
-                scrollProgress={scrollProgress}
-                breathingActive={breathingActive}
-                breathFactor={breathFactor}
-                stageLabel={stageLabel}
-              />
+              {canvasMounted ? (
+                <LazyLivingTreeCanvas
+                  scrollProgress={scrollProgress}
+                  breathingActive={breathingActive}
+                  breathFactor={breathFactor}
+                  stageLabel={stageLabel}
+                />
+              ) : (
+                <StaticTreeFallback
+                  breathing={breathingActive}
+                  stageLabel={stageLabel}
+                />
+              )}
             </div>
 
             <Surface tone="mist" className="space-y-3 p-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-moss/80">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-moss">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     {stageLabel}
                   </p>

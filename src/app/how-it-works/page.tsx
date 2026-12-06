@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
             tone={idx % 2 === 0 ? "bright" : "sand"}
             className="grid items-baseline gap-4 p-7 sm:grid-cols-12 sm:p-9"
           >
-            <p className="font-serif text-3xl text-moss/70 sm:col-span-2">
+            <p className="font-serif text-3xl text-moss/90 sm:col-span-2">
               {item.step}
             </p>
             <div className="space-y-2 sm:col-span-10">

@@ -57,29 +57,29 @@ export default function ServicesPage() {
         <div className="space-y-5 lg:col-span-5">
           <Surface tone="mist" className="space-y-4 p-7">
             <h2 className="font-serif text-xl text-moss">Practical details</h2>
-            <dl className="space-y-4 text-sm">
-              <div className="flex items-start gap-3">
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
                 <div>
-                  <dt className="font-semibold text-moss">Session length</dt>
-                  <dd className="text-canopy/85">{SITE_CONFIG.sessionLength}</dd>
+                  <p className="font-semibold text-moss">Session length</p>
+                  <p className="text-canopy/85">{SITE_CONFIG.sessionLength}</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
+              </li>
+              <li className="flex items-start gap-3">
                 <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
                 <div>
-                  <dt className="font-semibold text-moss">Languages</dt>
-                  <dd className="text-canopy/85">{SITE_CONFIG.languages}</dd>
+                  <p className="font-semibold text-moss">Languages</p>
+                  <p className="text-canopy/85">{SITE_CONFIG.languages}</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3">
+              </li>
+              <li className="flex items-start gap-3">
                 <Laptop className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
                 <div>
-                  <dt className="font-semibold text-moss">Session fee</dt>
-                  <dd className="text-canopy/85">{SITE_CONFIG.sessionFees}</dd>
+                  <p className="font-semibold text-moss">Session fee</p>
+                  <p className="text-canopy/85">{SITE_CONFIG.sessionFees}</p>
                 </div>
-              </div>
-            </dl>
+              </li>
+            </ul>
           </Surface>
 
           <Surface tone="sky" className="space-y-2.5 p-6 text-sm">

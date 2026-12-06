@@ -65,6 +65,7 @@ export function LivingTreeCanvas({
 
   return (
     <div
+      role="img"
       className="relative h-full w-full overflow-hidden rounded-3xl border border-moss/15 bg-gradient-to-b from-sky/60 via-mist to-sand/75"
       aria-label={`Interactive 3D living tree scene: ${stageLabel}`}
     >

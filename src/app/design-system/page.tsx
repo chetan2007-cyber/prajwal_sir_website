@@ -110,7 +110,7 @@ export default function DesignSystemPage() {
         </h2>
         <Surface tone="bright" className="space-y-6 p-7 sm:p-10">
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-moss/75">
+            <p className="text-xs font-medium uppercase tracking-widest text-moss">
               Display Serif · Fraunces
             </p>
             <p className="mt-2 font-serif text-3xl text-moss sm:text-4xl">
@@ -118,7 +118,7 @@ export default function DesignSystemPage() {
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-moss/75">
+            <p className="text-xs font-medium uppercase tracking-widest text-moss">
               Body Sans · Plus Jakarta Sans
             </p>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-canopy/90">
