@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { BotanicalOrnament } from "@/components/ui/BotanicalOrnament";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Surface } from "@/components/ui/Surface";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch for general inquiries about online sessions.",
+  description: "Write with any questions before requesting an online session.",
 };
 
 export default function ContactPage() {
@@ -15,8 +16,9 @@ export default function ContactPage() {
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <PageIntro
         eyebrow="Reach Out"
-        title="Contact the practice"
-        description="For general questions before requesting a session, send a calm note below."
+        title="Send a quiet note"
+        description="Have a question before requesting a session? Write below and we will reply thoughtfully."
+        aside={<BotanicalOrnament variant="ripple" className="hidden h-14 w-36 lg:block" />}
       />
 
       <div className="grid items-start gap-8 lg:grid-cols-12">
@@ -45,7 +47,7 @@ export default function ContactPage() {
 
           <Surface tone="sky" className="space-y-2 p-6 text-sm">
             <h2 className="font-serif text-lg text-moss">
-              Crisis & Emergency Support
+              Immediate Support
             </h2>
             <p className="leading-relaxed text-canopy/88">
               {SITE_CONFIG.helpline.note}

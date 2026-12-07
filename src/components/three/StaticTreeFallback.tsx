@@ -1,6 +1,6 @@
 /**
- * Calm static botanical fallback rendered when WebGL is unavailable,
- * during initial lazy-load, or as an accessible non-3D visual anchor.
+ * Serene full-bleed static botanical backdrop rendered when WebGL is unavailable,
+ * during idle-deferred hydration, or in reduced-motion / non-GL environments.
  */
 export function StaticTreeFallback({
   breathing = false,
@@ -10,48 +10,53 @@ export function StaticTreeFallback({
   stageLabel?: string;
 }) {
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-3xl border border-moss/15 bg-gradient-to-b from-sky/55 via-mist to-sand/75 p-6 text-center">
+    <div className="relative flex h-full w-full items-center justify-end overflow-hidden bg-gradient-to-b from-sky/60 via-mist to-sand/75 pr-4 sm:pr-12">
+      {/* Dawn sun halo */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute right-[10%] top-[12%] h-72 w-72 rounded-full bg-gold/25 blur-3xl ${
+          breathing ? "scale-110 opacity-85" : "animate-dawn-glow"
+        }`}
+      />
       <svg
-        viewBox="0 0 320 380"
+        viewBox="0 0 420 460"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`h-full max-h-[340px] w-auto transition-transform duration-1000 ${
+        className={`relative z-10 h-[82%] max-h-[520px] w-auto transition-transform duration-1000 ${
           breathing ? "scale-105" : "animate-breathe"
         }`}
         aria-hidden="true"
       >
-        <circle cx="160" cy="128" r="88" fill="#D9B56C" fillOpacity="0.22" />
-        <circle cx="160" cy="142" r="68" fill="#8FAE8B" fillOpacity="0.35" />
-        <circle cx="118" cy="158" r="46" fill="#8FAE8B" fillOpacity="0.45" />
-        <circle cx="204" cy="158" r="44" fill="#8FAE8B" fillOpacity="0.42" />
-        <circle cx="160" cy="112" r="52" fill="#2F4A3A" fillOpacity="0.25" />
-        {/* Trunk & Roots */}
+        <circle cx="225" cy="145" r="115" fill="#D9B56C" fillOpacity="0.18" />
+        <circle cx="225" cy="162" r="92" fill="#8FAE8B" fillOpacity="0.32" />
+        <circle cx="165" cy="184" r="64" fill="#8FAE8B" fillOpacity="0.42" />
+        <circle cx="282" cy="180" r="62" fill="#8FAE8B" fillOpacity="0.38" />
+        <circle cx="225" cy="128" r="68" fill="#2F4A3A" fillOpacity="0.22" />
         <path
-          d="M160 148 C158 205 156 260 156 305 M160 220 C142 195 125 182 110 172 M160 202 C182 184 198 172 212 162 M156 305 C140 318 118 326 98 330 M158 305 C178 320 198 326 220 330 M157 305 C158 322 156 334 150 342"
+          d="M225 170 C222 245 219 315 219 368 M225 262 C196 228 172 210 150 196 M225 236 C256 212 278 196 298 182 M219 368 C194 386 164 396 132 402 M221 368 C248 388 278 396 308 402 M220 368 C222 390 218 406 210 418"
           stroke="#2F4A3A"
-          strokeWidth="7"
+          strokeWidth="8.5"
           strokeLinecap="round"
         />
-        {/* Water ripple at base */}
         <ellipse
-          cx="160"
-          cy="340"
-          rx="96"
-          ry="14"
+          cx="222"
+          cy="414"
+          rx="132"
+          ry="18"
           stroke="#BFD8D6"
           strokeWidth="2.5"
         />
         <ellipse
-          cx="160"
-          cy="340"
-          rx="58"
-          ry="8"
+          cx="222"
+          cy="414"
+          rx="80"
+          ry="10"
           stroke="#2F4A3A"
-          strokeOpacity="0.2"
+          strokeOpacity="0.18"
           strokeWidth="1.5"
         />
       </svg>
-      <p className="mt-2 font-serif text-sm text-moss/85">{stageLabel}</p>
+      <span className="sr-only">{stageLabel}</span>
     </div>
   );
 }

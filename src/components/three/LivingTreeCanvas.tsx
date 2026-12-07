@@ -38,7 +38,11 @@ export function LivingTreeCanvas({
   stageLabel,
 }: LivingTreeCanvasProps) {
   const [webglReady] = useState<boolean>(() => detectWebGL());
+  const [canvasReady, setCanvasReady] = useState(false);
   const [lowQuality] = useState<boolean>(() => detectLowQuality());
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 1024 : true
+  );
   const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
     typeof window !== "undefined"
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -47,10 +51,16 @@ export function LivingTreeCanvas({
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
+    const onMotionChange = (e: MediaQueryListEvent) =>
+      setReducedMotion(e.matches);
+    mq.addEventListener("change", onMotionChange);
+
+    const onResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener("resize", onResize);
+
     return () => {
-      mq.removeEventListener("change", onChange);
+      mq.removeEventListener("change", onMotionChange);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -66,13 +76,24 @@ export function LivingTreeCanvas({
   return (
     <div
       role="img"
-      className="relative h-full w-full overflow-hidden rounded-3xl border border-moss/15 bg-gradient-to-b from-sky/60 via-mist to-sand/75"
-      aria-label={`Interactive 3D living tree scene: ${stageLabel}`}
+      className="relative h-full w-full"
+      aria-label={`Interactive 3D living tree clearing: ${stageLabel}`}
     >
+      <div
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+          canvasReady ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <StaticTreeFallback
+          breathing={breathingActive}
+          stageLabel={stageLabel}
+        />
+      </div>
       <Canvas
         dpr={lowQuality ? [1, 1.25] : [1, 1.75]}
-        camera={{ position: [0, 0.25, 4.9], fov: 42, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.2, 5.2], fov: 44, near: 0.1, far: 50 }}
         gl={{ antialias: !lowQuality, alpha: true, powerPreference: "low-power" }}
+        onCreated={() => setCanvasReady(true)}
       >
         <LivingTreeScene
           scrollProgress={scrollProgress}
@@ -80,6 +101,7 @@ export function LivingTreeCanvas({
           reducedMotion={reducedMotion}
           breathingActive={breathingActive}
           breathFactor={breathFactor}
+          isDesktop={isDesktop}
         />
       </Canvas>
     </div>

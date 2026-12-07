@@ -116,36 +116,42 @@ export function SoundscapeController() {
 
   return (
     <>
-      {/* First-visit gentle sound invitation (non-blocking, bottom-left on desktop) */}
+      {/* First-visit gentle sound invitation: compact 1-row bar on mobile, airy card on desktop bottom-right */}
       {hydrated && choice === "unset" ? (
         <aside
           aria-label="Ambient forest sound preference"
-          className="fixed bottom-20 left-4 right-4 z-40 max-w-sm rounded-3xl border border-moss/20 bg-mist-bright/96 p-5 shadow-lg sm:bottom-5 sm:left-6 sm:right-auto"
+          className="fixed bottom-16 left-3 right-3 z-40 rounded-2xl border border-moss/20 bg-mist-bright/95 px-3.5 py-2.5 shadow-lg sm:bottom-20 sm:left-auto sm:right-6 sm:w-80 sm:rounded-3xl sm:p-5"
         >
-          <p className="font-serif text-lg text-moss">
-            Would you like gentle forest ambience?
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-canopy/80">
-            Soft morning breeze, distant water, and birdsong—fades gently and
-            pauses if you switch tabs.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <Button
-              type="button"
-              variant="primary"
-              size="md"
-              onClick={() => void enterWithSound()}
-            >
-              Enter with sound
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="md"
-              onClick={enterQuietly}
-            >
-              Enter quietly
-            </Button>
+          <div className="flex items-center justify-between gap-2 sm:block">
+            <div className="min-w-0">
+              <p className="font-serif text-sm text-moss sm:text-lg">
+                Forest sound?
+              </p>
+              <p className="mt-1 hidden text-xs leading-relaxed text-canopy/80 sm:block">
+                Soft breeze, stream, and birdsong—pauses automatically when you
+                switch tabs.
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 sm:mt-3 sm:flex-wrap sm:gap-2">
+              <Button
+                type="button"
+                variant="primary"
+                size="md"
+                onClick={() => void enterWithSound()}
+                className="min-h-9 px-3 py-1.5 text-xs sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm"
+              >
+                Enter with sound
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="md"
+                onClick={enterQuietly}
+                className="min-h-9 px-3 py-1.5 text-xs sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm"
+              >
+                Quietly
+              </Button>
+            </div>
           </div>
         </aside>
       ) : null}

@@ -42,7 +42,7 @@ test.describe("Responsive layout, safety notices, and interactive flows", () => 
     await page.goto("/");
     await expect(page.getByText(/Tele-MANAS 14416/i).first()).toBeVisible();
 
-    const quietBtn = page.getByRole("button", { name: "Enter quietly" });
+    const quietBtn = page.getByRole("button", { name: "Quietly" });
     if (await quietBtn.isVisible()) {
       await quietBtn.click();
     }
@@ -111,7 +111,7 @@ test.describe("Accessibility (axe WCAG 2.1 AA)", () => {
     }) => {
       await page.goto(route, { waitUntil: "networkidle" });
       // Dismiss optional sound card if visible so floating overlay doesn't confuse region checks
-      const quietBtn = page.getByRole("button", { name: "Enter quietly" });
+      const quietBtn = page.getByRole("button", { name: "Quietly" });
       if (await quietBtn.isVisible()) {
         await quietBtn.click();
       }

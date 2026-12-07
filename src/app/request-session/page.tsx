@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
+import { BotanicalOrnament } from "@/components/ui/BotanicalOrnament";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Surface } from "@/components/ui/Surface";
 import { RequestSessionForm } from "@/components/forms/RequestSessionForm";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Request a Session",
   description:
-    "Request a private online session with minimal personal data and clear consent.",
+    "Request a calm 1:1 online session with minimal personal data and clear consent.",
 };
 
 export default async function RequestSessionPage() {
@@ -22,7 +23,8 @@ export default async function RequestSessionPage() {
       <PageIntro
         eyebrow="Begin Gently"
         title="Request an online session"
-        description="Share a preferred time and a short note. You do not need to upload medical history or commit to ongoing sessions upfront."
+        description="Share a preferred time and a short note. No lengthy forms, no medical records at sign-up, and no commitment before we speak."
+        aside={<BotanicalOrnament variant="sprig" className="hidden h-16 w-28 lg:block" />}
       />
 
       <div className="grid items-start gap-8 lg:grid-cols-12">
@@ -46,7 +48,7 @@ export default async function RequestSessionPage() {
               <strong>Languages:</strong> {SITE_CONFIG.languages}
             </p>
             <p className="text-canopy/85">
-              <strong>Fee:</strong> {SITE_CONFIG.sessionFees}
+              <strong>Contribution:</strong> {SITE_CONFIG.sessionFees}
             </p>
           </Surface>
 

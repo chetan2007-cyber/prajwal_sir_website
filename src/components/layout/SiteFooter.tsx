@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { Phone, ShieldCheck, Sprout } from "lucide-react";
+import { BotanicalOrnament } from "@/components/ui/BotanicalOrnament";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-moss/15 bg-sand/45 text-canopy">
+    <footer className="relative z-10 overflow-hidden border-t border-moss/15 bg-sand/55 text-canopy">
+      <BotanicalOrnament
+        variant="canopy"
+        className="pointer-events-none absolute -bottom-2 right-6 hidden h-32 w-52 opacity-50 lg:block"
+      />
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
@@ -27,7 +32,7 @@ export function SiteFooter() {
 
           <div className="space-y-3 md:col-span-3">
             <h2 className="font-serif text-sm font-semibold uppercase tracking-wider text-moss">
-              Practice
+              Explore
             </h2>
             <ul className="space-y-2 text-sm">
               <li>
@@ -37,7 +42,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/services" className="hover:underline">
-                  Services
+                  Sessions & offerings
                 </Link>
               </li>
               <li>
@@ -93,7 +98,7 @@ export function SiteFooter() {
             <div className="mt-4 rounded-2xl border border-moss/20 bg-mist-bright p-4 text-xs leading-relaxed">
               <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-moss">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Crisis & Emergency Support</span>
+                <span>Immediate Support</span>
               </div>
               <p className="text-canopy/85">{SITE_CONFIG.helpline.note}</p>
               <a
@@ -110,10 +115,9 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col justify-between gap-3 border-t border-moss/15 pt-6 text-xs text-canopy/75 sm:flex-row sm:items-center">
           <p>
-            Registration: {SITE_CONFIG.registrationNo} ·{" "}
-            {SITE_CONFIG.qualifications}
+            {SITE_CONFIG.qualifications} · {SITE_CONFIG.registrationNo}
           </p>
-          <p>Calm, private online care — built with minimal data collection.</p>
+          <p>Unhurried online sessions — built with minimal data collection.</p>
         </div>
       </div>
     </footer>
